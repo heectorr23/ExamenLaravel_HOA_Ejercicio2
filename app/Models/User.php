@@ -45,4 +45,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Relación: Un usuario tiene muchos posts
+     */
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+
+    /**
+     * Relación: Un usuario tiene muchos comentarios
+     */
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }
